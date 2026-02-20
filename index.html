@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SciLit Explorer - Scientific Literature Research Platform</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+</head>
+<body>
+    <div id="app">
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="14" r="13" stroke="#4F86C6" stroke-width="2"/>
+                        <circle cx="14" cy="14" r="5" fill="#4F86C6"/>
+                        <line x1="14" y1="1" x2="14" y2="8" stroke="#4F86C6" stroke-width="2"/>
+                        <line x1="14" y1="20" x2="14" y2="27" stroke="#4F86C6" stroke-width="2"/>
+                        <line x1="1" y1="14" x2="8" y2="14" stroke="#4F86C6" stroke-width="2"/>
+                        <line x1="20" y1="14" x2="27" y2="14" stroke="#4F86C6" stroke-width="2"/>
+                    </svg>
+                    <span>SciLit Explorer</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-view="search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <span>Paper Search</span>
+                </li>
+                <li class="nav-item" data-view="citation-graph">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4M9.5 14.5 7 17M14.5 14.5 17 17"/></svg>
+                    <span>Citation Network</span>
+                </li>
+                <li class="nav-item" data-view="trends">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+                    <span>Research Trends</span>
+                </li>
+                <li class="nav-item" data-view="analysis">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                    <span>Comparative Analysis</span>
+                </li>
+                <li class="nav-item" data-view="qna">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Research Q&A</span>
+                </li>
+                <li class="nav-item" data-view="annotations">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <span>Annotations</span>
+                </li>
+                <li class="nav-item" data-view="authors">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Author Impact</span>
+                </li>
+                <li class="nav-item" data-view="settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+                    <span>Settings</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="api-status" id="apiStatus">
+                    <span class="status-dot offline"></span>
+                    <span>API: Not Connected</span>
+                </div>
+            </div>
+        </nav>
+
+        <main id="mainContent">
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="breadcrumb" id="breadcrumb">Paper Search</div>
+                <div class="top-actions">
+                    <div class="saved-count" id="savedCount" title="Saved Papers">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                        <span>0</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="view active" id="view-search">
+                <div class="search-hero">
+                    <h1>Explore Scientific Literature</h1>
+                    <p>Search across PubMed, arXiv, and Semantic Scholar - millions of research papers at your fingertips</p>
+                    <div class="search-container">
+                        <div class="search-input-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                            <input type="text" id="searchInput" placeholder="Search papers, topics, authors..." autocomplete="off">
+                            <button class="search-btn" id="searchBtn">Search</button>
+                        </div>
+                        <div class="search-filters">
+                            <div class="filter-group">
+                                <label>Source:</label>
+                                <select id="filterSource">
+                                    <option value="all">All Sources</option>
+                                    <option value="arxiv">arXiv</option>
+                                    <option value="pubmed">PubMed</option>
+                                    <option value="semantic">Semantic Scholar</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Year:</label>
+                                <select id="filterYear">
+                                    <option value="all">All Years</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2022">2022</option>
+                                    <option value="2020">2020+</option>
+                                    <option value="2015">2015+</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Sort:</label>
+                                <select id="filterSort">
+                                    <option value="relevance">Relevance</option>
+                                    <option value="date">Recent First</option>
+                                    <option value="citations">Most Cited</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="results-section">
+                    <div class="results-header" id="resultsHeader" style="display:none;">
+                        <span id="resultsCount">0 results</span>
+                        <button class="btn-outline btn-sm" id="analyzeAllBtn" style="display:none;">Analyze All with AI</button>
+                    </div>
+                    <div id="searchResults" class="results-grid"></div>
+                    <div id="searchLoading" class="loading-state" style="display:none;">
+                        <div class="spinner"></div>
+                        <p>Searching across research databases...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-citation-graph">
+                <div class="view-header">
+                    <h2>Citation Network Visualization</h2>
+                    <p>Explore how papers connect through citations. Click a node to see paper details.</p>
+                </div>
+                <div class="graph-controls">
+                    <input type="text" id="graphSearchInput" placeholder="Enter paper title or ID to build graph..." class="graph-search">
+                    <button class="btn-primary" id="buildGraphBtn">Build Graph</button>
+                    <div class="graph-options">
+                        <label>Depth: <select id="graphDepth"><option value="1">1 Level</option><option value="2" selected>2 Levels</option><option value="3">3 Levels</option></select></label>
+                        <label>Layout: <select id="graphLayout"><option value="force">Force-Directed</option><option value="radial">Radial</option></select></label>
+                    </div>
+                </div>
+                <div class="graph-container">
+                    <canvas id="citationCanvas"></canvas>
+                    <div id="graphTooltip" class="graph-tooltip" style="display:none;"></div>
+                    <div id="graphStats" class="graph-stats">
+                        <div class="stat"><span class="stat-num" id="nodeCount">0</span><span class="stat-label">Papers</span></div>
+                        <div class="stat"><span class="stat-num" id="edgeCount">0</span><span class="stat-label">Citations</span></div>
+                        <div class="stat"><span class="stat-num" id="clusterCount">0</span><span class="stat-label">Clusters</span></div>
+                    </div>
+                </div>
+                <div id="graphLoading" class="loading-state" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Building citation network...</p>
+                </div>
+            </section>
+
+            <section class="view" id="view-trends">
+                <div class="view-header">
+                    <h2>Research Trend Analysis</h2>
+                    <p>Identify emerging topics, publication patterns, and research momentum across fields.</p>
+                </div>
+                <div class="trends-controls">
+                    <input type="text" id="trendQuery" placeholder="Enter research field (e.g., machine learning, CRISPR, quantum computing)...">
+                    <button class="btn-primary" id="analyzeTrendBtn">Analyze Trends</button>
+                </div>
+                <div id="trendsContent" class="trends-grid">
+                    <div class="trend-card placeholder-card">
+                        <h3>Enter a research field above to analyze trends</h3>
+                        <p>The system will identify publication volume, key authors, emerging subtopics, and momentum indicators.</p>
+                    </div>
+                </div>
+                <div id="trendsLoading" class="loading-state" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing research trends...</p>
+                </div>
+            </section>
+
+            <section class="view" id="view-analysis">
+                <div class="view-header">
+                    <h2>Comparative Analysis Dashboard</h2>
+                    <p>Compare methodologies, findings, and approaches across multiple papers simultaneously.</p>
+                </div>
+                <div class="analysis-setup">
+                    <div class="analysis-input-group">
+                        <textarea id="analysisInput" rows="3" placeholder="Paste paper titles, DOIs, or arXiv IDs (one per line) to compare..."></textarea>
+                        <button class="btn-primary" id="runAnalysisBtn">Run Comparative Analysis</button>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="btn-outline btn-sm" id="compareSavedBtn">Compare Saved Papers</button>
+                        <button class="btn-outline btn-sm" id="gapAnalysisBtn">Find Research Gaps</button>
+                    </div>
+                </div>
+                <div id="analysisResults" class="analysis-grid"></div>
+                <div id="analysisLoading" class="loading-state" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Running comparative analysis with AI...</p>
+                </div>
+            </section>
+
+            <section class="view" id="view-qna">
+                <div class="view-header">
+                    <h2>Research Q&A Assistant</h2>
+                    <p>Ask questions about papers, get AI-synthesized answers with citations from the literature.</p>
+                </div>
+                <div class="qna-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-msg system">
+                            <div class="msg-content">
+                                <p>Welcome to Research Q&A. I can help you understand papers, synthesize findings across studies, explain methodologies, and identify connections in the literature. Try asking about specific papers you've searched for, or ask general research questions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <textarea id="chatInput" rows="2" placeholder="Ask a research question..."></textarea>
+                        <button class="btn-primary" id="sendChatBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-annotations">
+                <div class="view-header">
+                    <h2>Collaborative Annotations</h2>
+                    <p>Add notes, highlights, and collaborative annotations to your saved papers.</p>
+                </div>
+                <div class="annotations-layout">
+                    <div class="papers-list-panel">
+                        <h3>Saved Papers</h3>
+                        <div id="annotationPapersList" class="annotation-papers"></div>
+                    </div>
+                    <div class="annotation-editor-panel">
+                        <div id="annotationEditor" class="annotation-editor">
+                            <div class="empty-state">
+                                <p>Select a saved paper from the left to add or view annotations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="view" id="view-authors">
+                <div class="view-header">
+                    <h2>Author Impact Analysis</h2>
+                    <p>Analyze researcher productivity, h-index trends, collaboration networks, and publication impact.</p>
+                </div>
+                <div class="author-search-area">
+                    <input type="text" id="authorSearchInput" placeholder="Search for an author name...">
+                    <button class="btn-primary" id="authorSearchBtn">Analyze Author</button>
+                </div>
+                <div id="authorResults" class="author-profile-grid"></div>
+                <div id="authorLoading" class="loading-state" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing author impact...</p>
+                </div>
+            </section>
+
+            <section class="view" id="view-settings">
+                <div class="view-header">
+                    <h2>Settings</h2>
+                    <p>Configure API keys and preferences for the platform.</p>
+                </div>
+                <div class="settings-form">
+                    <div class="setting-group">
+                        <label>Deployment Mode</label>
+                        <div id="deployModeInfo" class="setting-desc" style="padding:0.5rem 0.75rem; background:var(--bg-tertiary); border-radius:6px; margin-bottom:0.5rem;"></div>
+                    </div>
+                    <div class="setting-group" id="groqKeyGroup">
+                        <label for="groqApiKey">Groq API Key</label>
+                        <p class="setting-desc">Required for AI-powered analysis, summarization, and Q&A. Get your free key at <a href="https://console.groq.com" target="_blank">console.groq.com</a></p>
+                        <p class="setting-desc">On Vercel deployment, the key is loaded from server environment — no need to enter here.</p>
+                        <div class="key-input-wrap">
+                            <input type="password" id="groqApiKey" placeholder="gsk_...">
+                            <button class="btn-outline btn-sm" id="toggleKeyVisibility">Show</button>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label for="semanticApiKey">Semantic Scholar API Key (Optional)</label>
+                        <p class="setting-desc">Increases rate limits. Get key at <a href="https://www.semanticscholar.org/product/api" target="_blank">semanticscholar.org/product/api</a></p>
+                        <input type="password" id="semanticApiKey" placeholder="Optional...">
+                    </div>
+                    <div class="setting-group">
+                        <label for="maxResults">Default Results Per Search</label>
+                        <select id="maxResults">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="aiModel">Groq AI Model</label>
+                        <select id="aiModel">
+                            <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fast)</option>
+                            <option value="llama-3.3-70b-versatile" selected>Llama 3.3 70B (Best)</option>
+                            <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="saveSettingsBtn">Save Settings</button>
+                    <div id="settingsMsg" class="settings-msg"></div>
+                    <div class="setting-group" style="margin-top: 2rem; border-top: 1px solid #e0e0e0; padding-top: 1.5rem;">
+                        <label>Data Management</label>
+                        <div class="data-actions">
+                            <button class="btn-outline btn-sm" id="exportDataBtn">Export All Data</button>
+                            <button class="btn-outline btn-sm btn-danger" id="clearDataBtn">Clear All Data</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="paperModal" class="modal" style="display:none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/citation-graph.js"></script>
+    <script src="js/trends.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/qna.js"></script>
+    <script src="js/annotations.js"></script>
+    <script src="js/authors.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
